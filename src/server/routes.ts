@@ -574,6 +574,9 @@ async function handleStreamingResponse(
             res.status(429);
             res.write(`data: ${JSON.stringify(placeholderChunk)}\n\n`);
             res.end();
+            
+            resolve();
+            return
           }
         } else {
           if (sessionCtx.sessionKey) markSuccess(sessionCtx.sessionKey);
