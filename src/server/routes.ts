@@ -571,6 +571,7 @@ async function handleStreamingResponse(
                 finish_reason: null,
               }],
             };
+            res.status(429);
             res.write(`data: ${JSON.stringify(placeholderChunk)}\n\n`);
           }
         } else {
