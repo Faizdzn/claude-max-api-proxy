@@ -77,7 +77,7 @@ export function extractModel(model: string): ClaudeModel {
   // Try stripping provider prefix
   const stripped = model.replace(/^(?:claude-code-cli|claude-max)\//, "");
   if (MODEL_MAP[stripped]) {
-    return MODEL_MAP[stripped];
+    return stripped as any;
   }
 
   // Fuzzy family match: handles dated/new IDs (claude-haiku-4-5-20251001,
