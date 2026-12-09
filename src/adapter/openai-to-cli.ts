@@ -44,16 +44,12 @@ export function extractEffort(request: OpenAIChatRequest): ClaudeEffort | undefi
 const MODEL_MAP: Record<string, ClaudeModel> = {
   // Direct model names (provider prefixes like `claude-code-cli/` and `claude-max/`
   // are stripped by extractModel before consulting this map)
-  "claude-opus-4": "opus",
-  "claude-opus-4-6": "opus",
-  "claude-sonnet-4": "sonnet",
-  "claude-sonnet-4-5": "sonnet",
   "claude-sonnet-4-6": "sonnet",
   "claude-sonnet-5": "sonnet",
   "claude-sonnet-5-5": "sonnet",
+  "claude-opus-4-6": "opus",
   "claude-opus-5": "opus",
   "claude-opus-5-5": "opus",
-  "claude-haiku-4": "haiku",
   "claude-haiku-4-5": "haiku",
   "claude-haiku-5-5": "haiku",
   // Bare aliases
