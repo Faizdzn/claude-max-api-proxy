@@ -41,7 +41,7 @@ export function extractEffort(request: OpenAIChatRequest): ClaudeEffort | undefi
   return (EFFORT_LEVELS as string[]).includes(raw) ? (raw as ClaudeEffort) : undefined;
 }
 
-const MODEL_MAP: Record<string, ClaudeModel> = {
+export const MODEL_MAP: Record<string, ClaudeModel> = {
   // Direct model names (provider prefixes like `claude-code-cli/` and `claude-max/`
   // are stripped by extractModel before consulting this map)
   "claude-sonnet-4-6": "sonnet",
