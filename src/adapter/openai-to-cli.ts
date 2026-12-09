@@ -76,7 +76,15 @@ export function extractModel(model: string): ClaudeModel {
     return MODEL_MAP[stripped];
   }
 
+  // Fuzzy family match: handles dated/new IDs (claude-haiku-4-5-20251001,
+  // claude-haiku-5-5), other provider prefixes, and casing.
+  const lower = model.toLowerCase();
+  if (lower.includes("haiku")) return "haiku";
+  if (lower.includes("sonnet")) return "sonnet";
+  if (lower.includes("opus")) return "opus";
+
   // Default to opus (Claude Max subscription)
+  console.warn(`[extractModel] Unknown model "${model}", defaulting to opus`);
   return "opus";
 }
 
