@@ -97,7 +97,8 @@ export function cliResultToOpenai(
     id: `chatcmpl-${requestId}`,
     object: "chat.completion",
     created: Math.floor(Date.now() / 1000),
-    model: normalizeModelName(modelName),
+    model: modelName,
+    // model: normalizeModelName(modelName),
     choices: [
       {
         index: 0,
