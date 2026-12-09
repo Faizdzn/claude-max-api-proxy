@@ -867,6 +867,9 @@ async function handleNonStreamingResponse(
             return;
           }
         }
+        if (baseResponse.choices.length > 0 && baseResponse.choices.find((data) => data.message.content.includes("You've hit your"))) {
+          res.status(429)
+        }
         res.json(baseResponse);
       } else {
         if (sessionCtx.resume && sessionCtx.sessionKey) {
